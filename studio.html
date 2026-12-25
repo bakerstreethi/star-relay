@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>人物工作室 · 枝上星光</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px system-ui;background:#1b2823;color:#ffefcf}
+dialog{border:0;background:#fff7e6;border-radius:24px;color:#302721;width:min(94vw,420px);padding:22px;max-height:94dvh}
+dialog::backdrop{background:linear-gradient(#10241b88,#21130ccc),url('/media/b85391f7423fd26a.webp') center/cover}
+h2{margin:4px 0 14px;font:600 24px Georgia,serif}h2:before{content:"枝上星光　/　人物工作室";display:block;letter-spacing:2px;font:12px system-ui;color:#806133;margin-bottom:16px}
+p,small{font-size:14px;line-height:1.65;color:#68543b}small{width:100%}
+button,a{font:inherit;cursor:pointer;color:#4b3822;border:none;background:#f0e3c9;border-radius:14px;padding:13px;text-align:center;text-decoration:none}
+#buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#buttons button{flex:1 0 auto}
+button.primary{background:#204836;color:#fff9e9;width:100%}
+select{font:inherit}button:active{opacity:.8}
+#exit{display:block;background:transparent;padding:14px 0 0;font-size:14px;color:#675438}
+.cropWindow{width:100%;border-radius:14px;touch-action:none}.cropActions{display:flex;justify-content:center;gap:6px;margin:8px}
+.studioLine{display:flex;gap:10px;align-items:center;margin-top:10px}.studioLine select{min-width:0;flex:1;border:1px solid #dcccae;border-radius:10px;background:#fffdf7;color:#372b1c;padding:9px}
+.studioLine button,.cropActions button{font-size:13px;padding:9px}
+</style>
+<input type="file" id="avatarCamera" hidden capture="user" accept="image/*"><input type="file" id="avatar" hidden accept="image/*">
+<dialog><h2></h2><div id="panel"></div><div id="buttons"></div><a href="/" id="exit">回到房间</a></dialog>
+<script>
+const standaloneStudio=true,$=s=>document.querySelector(s),dlg=$('dialog'),clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
+const load=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src})
+function toast(t){textLine(t)}
+function button(where,title,fn,primary){const b=document.createElement('button');b.textContent=title;b.onclick=fn;if(primary)b.className='primary';$(where).append(b)}
+function ask(title,txt){$('#panel').replaceChildren();$('#buttons').replaceChildren();$('h2').textContent=title;if(txt)textLine(txt);dlg.showModal()}
+function save(blob,filename){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+function guestMenu(){studioDialog('把自己带进房间','一张自拍就能开始。先看全身造型，再决定是否建模。');avatarUpload({kind:0},()=>{},null)}
+dlg.oncancel=e=>{e.preventDefault();guestMenu()}
+/*STUDIO*/
+Promise.all([openDrafts().catch(()=>{}),playAccess()]).finally(studioStart)
+</script></html>

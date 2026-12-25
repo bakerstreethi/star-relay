@@ -1,0 +1,7 @@
+dist/
+.env*
+.dev.vars*
+.openai/
+node_modules/
+*.mp3
+*.glb
